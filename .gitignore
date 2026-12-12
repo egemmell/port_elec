@@ -1,0 +1,17 @@
+# Data and results are not tracked (folders kept with .gitkeep)
+data/**
+!data/**/
+!data/**/.gitkeep
+results/**
+!results/**/
+!results/**/.gitkeep
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user
+
+# macOS
+.DS_Store
