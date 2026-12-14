@@ -7,6 +7,8 @@ pipeline, as used for the port electrification scenarios.
 In this version, people are grouped into **population cells** (home location census tract ×
 age group × any sex/race strata) and exposure concentrations (or exposure concentration change)
 are averaged, and the health impact analysis applied at the population cell level.
+Included in the code is an option to set the population cell as a grid cell location x age group x any sex/race strata, so everyone in a cell
+shares the exact same exposure concentration or concentration change, no averaging). 
 
 ## Setup
 
