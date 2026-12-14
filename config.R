@@ -90,7 +90,7 @@ rr_table <- tibble::tribble(
   "NO2",       "Lung cancer mortality",                                1.04,      1.01,      1.07,        10,
   "BC",        "Lung cancer mortality",                                1.02,      0.88,      1.19,         1,
   "TotalPM25", "Lung cancer mortality",                                1.06,      0.99,      1.13,         5,
-  #"NO2",       "Current asthma prevalence (adults)",                  1.10,      1.01,      1.21,        10, #asthma onset RR used with asthma prev data
+  #"NO2",       "Current asthma prevalence (adults)",                  1.10,      1.01,      1.21,        10, #asthma onset RR used with prev data
   "NO2",       "Current asthma prevalence (children)",                 1.12,      1.02,      1.23,        10, #active asthma RR
   "BC",        "Current asthma prevalence (children)",                 1.25,      0.98,      1.59,         1, #active asthma RR
   "NO2",       "Asthma incidence (children)",                          1.05,      0.99,      1.12,        10,  # asthma onset RR
@@ -129,11 +129,10 @@ counterfactuals <- c(TotalPM25 = 0, NO2 = 0, BC = 0)
 # cell's MEAN concentration. TRUE also splits cells by AERMOD grid cell.
 # Everyone in a grid cell has the same concentration, so every cell's
 # residents then share one exposure and the result equals a per-person
-# calculation (more cells, slower). The rate draws are per baseline-rate cell
-# either way, so the Monte Carlo draws do not change.
+# calculation (more cells, slower). 
 # FALSE reproduces the original results; the difference is second order
 # (about beta^2 x the within-cell variance of x).
-exact_cells <- TRUE
+exact_cells <- FALSE
 
 # =============================================================================
 # port_elec scenarios, sources and health outcome runs

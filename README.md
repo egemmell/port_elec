@@ -165,23 +165,6 @@ File names and contents are as before. Only the folder changed, from
 `data/output/port_elec/` to `results/port_elec/` (`results_root` in
 `config.R`).
 
-## Changes from the original scripts
-
-Code was moved, not rewritten. Apart from paths, these are the only changes,
-each made because the original could not run as written in a fresh checkout:
-
-| Script | Change |
-|---|---|
-| `clean_ac_mortality_tract_USALEEP.R` | The pipe after `read_csv()` was commented out (`#\|>`), so `mutate()` ran on nothing. Restored. |
-| `clean_asthma_incidence_GBD.R` | Added `library(readr)` (`read_csv` was used without it). |
-| `clean_alri_county_HCAI.R` | The population file has `fips`, `sex_name`, `race_name`; the script selected `geoid`, `sex_grp`, `race_grp`. They are now renamed on read. **Check the result against your existing `alri_county_2019_HCAi.csv`.** |
-| `prepare_census_boundaries.R` | Downloads the Census boundary files with tigris when they are not already in `data/raw/census_boundaries/` (same Census files). Added a step that writes `tl_2019_06_sfbacounty_cleaned.shp` with columns `COUNTYFP`, `NAME`. The ALRI and CHIS scripts read its first two columns as the county code and name, which the original function (GEOID / INTPTLAT / INTPTLON) did not produce. **If you still have the county file your outputs were made with, compare columns.** |
-| `combine_baseline_outcomes.R` | Reads the IHD file as `..._CDC_imputed_10212026.csv` and the ALRI file as `..._HCAi.csv`, the names the cleaning scripts write (it read `..._CDC_imputed.csv` and `..._HCAI.csv`). |
-| `clean_lcan_mortality_county_IHME.R` | Dropped a first read of the three input files whose result was overwritten. The QA message now expects 10 geographies (9 counties + California). |
-| `clean_asthma_prevalence_CHIS.R`, `clean_adult_asthma_prevalence_CDCPlaces.R` | Download the API data once and save it in `data/raw/baseline_health_outcomes/` (`cached_download()`, `R/download_cache.R`); later runs read the saved copy. Values are saved and read back as text, which the scripts convert as before. |
-| `R/exposure_loaders.R` | Calls `arrow::`, `dplyr::`, `tibble::` instead of attaching the packages, so `config.R` can source it. Tested to return identical results. |
-| `baseline_burden.R` | Creates its output folder if missing. |
-
 ## Known quirks (kept, so outputs are unchanged)
 
 - **IHD label for one cell:** the original combined file labels San
