@@ -1,16 +1,12 @@
-# breathe-hia-legacy (R) — port_elec
+# SPHERE - legacy (R) — port_elec
 
 The **population-cell** version of the BREATHE health impact assessment (HIA)
-pipeline, as used for the port electrification (`port_elec`) scenarios
-before the move to person-level analysis in
-`breathe-hia`. The scripts reproduce the earlier outputs;
-only their layout follows `breathe-hia`.
+pipeline, as used for the port electrification scenarios.
 
-In this version, people are grouped into **population cells** (home tract ×
-age band × any sex/race strata) and each cell's mean concentration is used in
-the HIA, rather than each person's own exposure. The scripts are specific
-to `port_elec`, so all settings, including its scenario names, sources and
-health outcome runs, are in `config.R` (there is no separate project file).
+
+In this version, people are grouped into **population cells** (home location census tract ×
+age group × any sex/race strata) and each person's exposure concentration (or exposure concentration change)
+at home location is averaged and the health impact analysis applied at the population cell level.
 
 ## Setup
 
@@ -110,9 +106,10 @@ checked to be identical to the originals.
 
 ## Comparing two baseline outcome files
 
+
 `scripts/tools/compare_baseline_outcomes.R` compares two combined outcome
-files, e.g. your original `all_baseline_outcomes_imputed_10302026.csv` and
-one rebuilt with this repo. Set `file_a` and `file_b` at the top, or run
+files, e.g. if you would like to compare baseline outcomes from different
+data years, or using different imputation methods for missing data. Set `file_a` and `file_b` at the top, or run
 `Rscript scripts/tools/compare_baseline_outcomes.R <file_a> <file_b>`. Rows
 are matched on outcome, source, geography, age, sex, race and year; it reports
 rows only in one file, values that differ (numbers within a relative
@@ -194,8 +191,6 @@ each made because the original could not run as written in a fresh checkout:
   (no population)". Values are the same (`q_flag` 3, no rate), and
   `impute_src` is not used by the HIA.
 - **ALRI `<11` counts** are set to 10.
-- **CDC PLACES county endpoint** still has the note "replace with 2021 county
-  endpoint". Adult asthma runs (`run_04`–`run_09s`) are off in `run_specs`.
 
 ## Raw inputs
 
