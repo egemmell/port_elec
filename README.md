@@ -1,12 +1,12 @@
-# SPHERE - legacy (R) — port_elec
+# SPHERE (R) — port_elec analysis
 
 The **population-cell** version of the BREATHE health impact assessment (HIA)
 pipeline, as used for the port electrification scenarios.
 
 
 In this version, people are grouped into **population cells** (home location census tract ×
-age group × any sex/race strata) and each person's exposure concentration (or exposure concentration change)
-at home location is averaged and the health impact analysis applied at the population cell level.
+age group × any sex/race strata) and exposure concentrations (or exposure concentration change)
+are averaged, and the health impact analysis applied at the population cell level.
 
 ## Setup
 
@@ -92,6 +92,7 @@ cleaning scripts and `combine_baseline_outcomes.R` use.
 |---|---|
 | Study area (`sfba_fips`, `sfba_names`, ...), shared file paths | `config.R` |
 | Relative risks (`rr_table`), `outcome_min_age`, `counterfactuals` | `config.R` |
+| exact_cells (split population cells by grid cell = per-person result; both HIA scripts) | `config.R` |
 | Age bands of each baseline-rate source (`age_lookups`) | `R/hia_common.R` |
 | Exposure folder, runs, grid run, ActivitySim file, category file stems | `config.R` |
 | Prep timestamp (`prep_ts`) | `config.R` |
@@ -100,12 +101,8 @@ cleaning scripts and `combine_baseline_outcomes.R` use.
 | Health outcome runs (`run_specs`) | `config.R` |
 | Monte Carlo draws (`n_sim`), `seed`, `chunk_size`, `write_cells` | top of each HIA script |
 
-`run_specs`, `rr_table`, `age_lookups` and `apply_min_age()` were previously
-copied in both HIA scripts; each now has one copy, shared by both. They were
-checked to be identical to the originals.
 
 ## Comparing two baseline outcome files
-
 
 `scripts/tools/compare_baseline_outcomes.R` compares two combined outcome
 files, e.g. if you would like to compare baseline outcomes from different

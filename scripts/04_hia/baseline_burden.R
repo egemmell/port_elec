@@ -21,7 +21,12 @@
 #   - Population cells are always TRACT × age × strata, whatever the
 #     geography of the baseline rate. County- and state-level rates are
 #     attached to every tract in that county/state (rate_geoid), so burden
-#     can be mapped by tract for every run.
+#     can be mapped by tract for every run. Concentrations are averaged
+#     within each cell. Set exact_cells <- TRUE (config.R, shared with
+#     impact_analysis.R) to split cells further by grid cell: everyone in a
+#     grid cell has the same exposure, so the result then equals a per-person
+#     calculation. With TRUE the outputs gain an exact_cells column (and
+#     aermod_cell_id in the cell file); with FALSE they are as before.
 #   - Monte Carlo: β ~ Normal (shared across all cells); each baseline-rate
 #     cell (rate_geoid × age × strata) gets ONE lognormal draw per
 #     simulation, shared by all tracts using that rate. Drawing per tract
@@ -169,7 +174,8 @@ run_hia_burden <- function(merged_data, all_outcomes, run_row, rr_row,
                        collapse = " + ")
 
   rate_keys  <- c("rate_geoid", "age_grp", active_strata)   # baseline-rate cell
-  group_cols <- c("geoid", rate_keys)                       # population cell (tract)
+  group_cols <- c("geoid", rate_keys,                       # population cell (tract)
+                  if (exact_cells) "aermod_cell_id")        # optional: uniform x per cell
 
   if (!"sex_grp"  %in% active_strata) outcome <- filter(outcome, sex_grp  == "Both")
   if (!"race_grp" %in% active_strata) outcome <- filter(outcome, race_grp == "Total")
@@ -336,6 +342,8 @@ run_hia_burden <- function(merged_data, all_outcomes, run_row, rr_row,
     n_sim          = n_sim,           # Monte Carlo draws behind every interval
     analysis       = "baseline_burden"
   )
+  # Recorded only when TRUE, so the default outputs keep their original columns
+  if (exact_cells) meta$exact_cells <- TRUE
 
   cells <- pop_cells %>%
     select(-rate_key) %>%
@@ -428,7 +436,8 @@ load_prep_population <- function(manifest) {
   f <- file.path(conc_dir, unique(manifest$population_file))
   if (length(f) != 1) stop("The manifest lists more than one population file.")
   if (!file.exists(f)) stop("Population file not found: ", f)
-  pop <- arrow::read_parquet(f, col_select = c("ind_id", "geoid", "age", "sex", "race"))
+  pop <- arrow::read_parquet(f, col_select = c("ind_id", "geoid", "age", "sex", "race",
+                                               if (exact_cells) "aermod_cell_id"))
   if (!is.character(pop$geoid))   # numeric geoids lose California's leading 0
     pop$geoid <- str_pad(format(pop$geoid, scientific = FALSE, trim = TRUE), 11, pad = "0")
   if (anyDuplicated(pop$ind_id)) stop("Duplicated ind_id values in ", basename(f))

@@ -106,7 +106,7 @@
 #   - Population cells are TRACT × rate_geoid × age × strata, whatever the
 #     geography of the baseline rate, so impacts can be mapped by tract.
 #     Concentrations are averaged within each cell (everyone in a cell shares
-#     one rate). Set exact_cells <- TRUE to split cells further by grid cell;
+#     one rate). Set exact_cells <- TRUE (config.R) to split cells further by grid cell;
 #     everyone in a grid cell has the same exposure, so each cell then holds
 #     identical concentrations and the result equals a per-person calculation
 #     (slower, more cells). With FALSE the error is second order (≈ β² × the
@@ -183,7 +183,8 @@ seed  <- 2024L
 n_sim <- 1000L
 chunk_size <- max(250L, as.integer(5e6 %/% n_sim))    # cells processed per Monte Carlo chunk (memory control)
 write_cells <- TRUE     # tract-level cell file can be several million rows
-exact_cells <- FALSE    # TRUE = also split cells by grid cell (exact per-person result)
+# exact_cells (split cells by grid cell = per-person result) is set in config.R,
+# shared with baseline_burden.R
 
 # Pollutant (suffix of base*/scen*/delta* columns) -> RR table key
 impact_exposures <- list(

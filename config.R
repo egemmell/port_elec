@@ -124,6 +124,17 @@ outcome_min_age <- c(
 # exposure from the source.
 counterfactuals <- c(TotalPM25 = 0, NO2 = 0, BC = 0)
 
+# Population cells in baseline_burden.R and impact_analysis.R are tract x
+# baseline-rate cell (age band x any sex/race strata), and the HIA uses each
+# cell's MEAN concentration. TRUE also splits cells by AERMOD grid cell.
+# Everyone in a grid cell has the same concentration, so every cell's
+# residents then share one exposure and the result equals a per-person
+# calculation (more cells, slower). The rate draws are per baseline-rate cell
+# either way, so the Monte Carlo draws do not change.
+# FALSE reproduces the original results; the difference is second order
+# (about beta^2 x the within-cell variance of x).
+exact_cells <- TRUE
+
 # =============================================================================
 # port_elec scenarios, sources and health outcome runs
 # =============================================================================
@@ -149,7 +160,7 @@ prep_dir <- "data/processed/port_elec"
 
 # Timestamp printed at the end of prep. Both HIA scripts read this prep run.
 # (baseline_burden.R also accepts NULL = newest manifest in prep_dir.)
-prep_ts <- NULL #"20261031_0943"
+prep_ts <-  "20261211_1346" #"20261031_0943"
 
 # -----------------------------------------------------------------------------
 # Scenario impact (scripts/04_hia/impact_analysis.R)
